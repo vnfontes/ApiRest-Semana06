@@ -1,0 +1,23 @@
+### Parte 1 - paginação básica
+GET http://localhost:8080/produtos?page=1&limit=10
+
+### Parte 2 - ordenação dinâmica
+GET http://localhost:8080/produtos?sort=preco&order=desc
+
+### Parte 2 - filtros
+GET http://localhost:8080/produtos?categoria=eletronicos&ativo=true
+
+### Parte 3 - filtro de intervalo (range)
+GET http://localhost:8080/produtos?minPrice=100&maxPrice=500
+
+### Combinando tudo (com busca por nome)
+GET http://localhost:8080/produtos?page=2&limit=5&sort=preco&order=desc&categoria=livros&ativo=true&minPrice=100&maxPrice=1500&search=romance
+
+### limit acima do teto: vira 100
+GET http://localhost:8080/produtos?limit=9999999
+
+### Erro 400: sort inválido
+GET http://localhost:8080/produtos?sort=senha
+
+### Erro 400: faixa de preço invertida
+GET http://localhost:8080/produtos?minPrice=500&maxPrice=100
